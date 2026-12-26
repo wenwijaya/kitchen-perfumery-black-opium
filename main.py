@@ -1,6 +1,7 @@
 """Kitchen Perfumery: an inspired-by Black Opium recipe (30 g batch).
 
-Writes one recipe text (<=1000 chars) to $MAKEFUN_OUTPUT_DIR/entry.txt.
+Writes one recipe text (<=1000 chars, asserted) to entry.txt under
+$MAKEFUN_OUTPUT_DIR (fallback ./output), exiting 0 even on OSError.
 Original home formula built only from the publicly known note list:
 black coffee, vanilla, jasmine, orange blossom, pear, pink pepper,
 patchouli and cedar. No proprietary formula is reproduced.
@@ -9,8 +10,9 @@ import os
 
 TITLE = "Midnight Counter: Bitter Coffee, Dark Vanilla (30 g parfum)"
 
-# grams per ingredient. Coffee outweighs vanilla 3:2 so the blend stays
-# bitter and dark; vanilla only rounds it, never sweetens it into a cafe.
+# grams per ingredient (30.00 g total). Coffee outweighs vanilla 3:2
+# (1.80 g vs 1.20 g) so the blend stays bitter and dark; vanilla only
+# rounds it, never sweetens it into a cafe.
 INGREDIENTS = [
     ("perfumer's alcohol (190-proof)", 24.60),
     ("coffee absolute/dark coffee oil", 1.80),
